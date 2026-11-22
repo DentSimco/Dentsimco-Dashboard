@@ -26,9 +26,9 @@ function ok(value, label = 'koşul sağlanmadı') { if (!value) throw new Error(
 const marketOf = vwapOf;
 
 section('Rating');
-test('Kalite puanı: Q0 ≈ −20,3 ve Q1 ≈ −5,8 (eksi), Q2 ≈ 0,2, Q5 ≈ 4,1, Q12 ≈ 4,3; artan ve içbükey', () => {
+test('Kalite puanı: Q0 ≈ −20,3 ve Q1 ≈ −5,8 (eksi), Q2 ≈ 0,2, Q3 1,22, Q5 ≈ 4,1, Q12 ≈ 4,3; artan', () => {
   near(RR.kalitePuani(0), -20.3, 0.05); near(RR.kalitePuani(1), -5.75, 0.05); near(RR.kalitePuani(2), 0.21, 0.02); near(RR.kalitePuani(4), 3.65, 0.02); near(RR.kalitePuani(5), 4.06, 0.03); near(RR.kalitePuani(12), 4.34, 0.03);
-  for (let q = 2; q <= 12; q++) ok(RR.kalitePuani(q) - RR.kalitePuani(q - 1) < RR.kalitePuani(q - 1) - RR.kalitePuani(q - 2), `içbükey Q${q}`);
+  near(RR.kalitePuani(3), 1.22, 1e-9); for (let q = 1; q <= 12; q++) ok(RR.kalitePuani(q) > RR.kalitePuani(q - 1), `artan Q${q}`);
 });
 test('Sekmeler: Rating, Maliyet, Menü Seç (Harita yok, Menü Seç Maliyet\'in sağında)', () => {
   eq(A.SEKMELER, [['rating', 'Rating'], ['maliyet', 'Maliyet'], ['menusec', 'Menü Seç'], ['isi', 'Isı Haritası']]);

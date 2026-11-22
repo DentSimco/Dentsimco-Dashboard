@@ -7,10 +7,10 @@
 //   [karar]   kullanıcı kararı
 //
 //   Hedef = [ ort q(Q) + 0,09375 × N + B (+ 3,94 profesyonel) ] × L        (0–10 ile sınırlı)
-//   q(Q)  ürünün kalite puanı: −20,30 + 24,64 × (1 − e^(−Q/1,12)); çeşitten ve yöneticiden bağımsız. Menü puanı ürünlerin q ortalaması.
-//         Q0 −20,3 · Q1 −5,75 · Q2 0,21 · Q3 2,65 · Q4 3,65 · Q5 4,06 · Q6 4,22 · Q8 4,32 · Q12 4,34. İçbükey: düşük kalite ratingi eksiye çeker
-//         (oyun ekibi: "not merely a smaller positive bonus"), Q5'ten sonrası neredeyse düz. Q2 ve Q5–Q12 ölçüldü; Q4 doğru kabul edildi; Q3 ölçülmedi;
-//         Q0–Q1 yalnız "hedef sıfır ya da altı" bilgisi veriyor (rating 0'da sınırlı), değerleri eğrinin uzantısı [ölçüm]
+//   q(Q)  ürünün kalite puanı (tablo); çeşitten ve yöneticiden bağımsız. Menü puanı ürünlerin q ortalaması.
+//         Q0 −20,3 · Q1 −5,75 · Q2 0,21 · Q3 1,22 · Q4 3,65 · Q5 4,06 · Q6 4,22 · Q8 4,32 · Q12 4,34. Düşük kalite ratingi eksiye çeker
+//         (oyun ekibi: "not merely a smaller positive bonus"), Q4'ten sonrası neredeyse düz, Q2 → Q4 dik çıkış. Q2, Q3 (kullanıcı kararı, 22 Kasım Dentium)
+//         ve Q5–Q12 ölçüldü; Q4 kullanıcı kararı (LUX2); Q0–Q1 yalnız "hedef sıfır ya da altı" bilgisi veriyor (rating 0'da sınırlı), değerleri uzantı [ölçüm]
 //   N     menüdeki toplam ürün sayısı; çeşit puanı 1,5 × N/16 = ürün başına 0,09375, toplanan [Çin oyuncu formülü; verimizle tutarlı, doğrulanmadı]
 //   B     yönetici bonusu: 0,01 × etkin CMO iletişimi + 0,02 × ekip dışı satış hızı % [oyun]; eksi olabilir
 //   L     oturma çarpanı: eko 1, lüks 1,25 [karar; ölçüm 1,17–1,25 (en iyi 1,207); oyun: lüks ratingi çarpar]
@@ -25,13 +25,19 @@ export const MODEL = {
   yaklasma: 0.27, // döngü başına hedefe yaklaşma oranı k
   hata: 0.5, // tahmin aralığının yarı genişliği (rating puanı; eko) ≈ modelin ölçümlerle uyum hatası
 };
-export const KALITE = { taban: -20.3, genlik: 24.64, olcek: 1.12 };
+// Kalite puanı tablosu q(Q), Q0–Q12 (kaynak: Dentium, QUAL, Sky, ANARCHY ölçümleri; Q4 ve Q3 kullanıcı kararı). Q5–Q12 üstel eğriden (−20,30 + 24,64 (1 − e^(−Q/1,12))),
+// Q3 son Dentium ölçümünden (hedef 2,06 − bonus 0,28 − çeşit 0,5625 = 1,22; eski eğri 2,65 veriyordu). Q2 → Q4 arası dışbükey: eğri artık içbükey değil.
+export const KALITE_TABLO = [-20.3, -5.7497, 0.2084, 1.22, 3.65, 4.0563, 4.2238, 4.2924, 4.3205, 4.332, 4.3367, 4.3387, 4.3395];
 export const RATING_MAX = 10;
 const fin = (x) => typeof x === 'number' && Number.isFinite(x);
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
-/** Bir ürünün kalite puanı q(Q). Q0–Q1 negatiftir (rating 0'da sınırlı olduğu için ölçülemez, eğri uzantısı). */
-export const kalitePuani = (q) => (fin(q) ? KALITE.taban + KALITE.genlik * (1 - Math.exp(-Math.max(0, q) / KALITE.olcek)) : null);
+/** Bir ürünün kalite puanı q(Q) (tablo; kesirli Q'da doğrusal ara değer). Q0–Q1 negatiftir (rating 0'da sınırlı olduğu için ölçülemez, eğri uzantısı). */
+export function kalitePuani(q) {
+  if (!fin(q)) return null;
+  const x = Math.min(12, Math.max(0, q)), i = Math.floor(x), f = x - i;
+  return i >= 12 ? KALITE_TABLO[12] : KALITE_TABLO[i] + f * (KALITE_TABLO[i + 1] - KALITE_TABLO[i]);
+}
 /** Çeşit puanı (toplanan): 1,5 × N/16 = 0,09375 × N; N menüdeki toplam ürün sayısı. */
 export const cesitPuani = (urunSayisi) => MODEL.cesitEk * urunSayisi;
 export const tipCarpani = (tip) => (tip === 'luks' ? MODEL.luks : 1);

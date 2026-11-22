@@ -18,11 +18,12 @@ function eq(actual, expected, label = '') {
 function ok(value, label = 'koşul sağlanmadı') { if (!value) throw new Error(label); }
 
 section('Terimler');
-test('Kalite puanı q(Q): içbükey, Q0–Q1 eksi, Q2 ≈ 0,2, Q5 ≈ 4,1, Q12 ≈ 4,3; çeşitten ve bonustan bağımsız', () => {
+test('Kalite puanı q(Q): artan, Q0–Q1 eksi, Q2 ≈ 0,2, Q3 1,22, Q5 ≈ 4,1, Q12 ≈ 4,3; çeşitten ve bonustan bağımsız', () => {
   near(M.kalitePuani(0), -20.3, 0.05); near(M.kalitePuani(1), -5.75, 0.05); near(M.kalitePuani(2), 0.21, 0.02);
   near(M.kalitePuani(5), 4.06, 0.03); near(M.kalitePuani(12), 4.34, 0.03);
   for (let q = 1; q <= 12; q++) ok(M.kalitePuani(q) > M.kalitePuani(q - 1), `artan Q${q}`);
-  for (let q = 2; q <= 12; q++) ok(M.kalitePuani(q) - M.kalitePuani(q - 1) < M.kalitePuani(q - 1) - M.kalitePuani(q - 2), `içbükey Q${q}`);
+  near(M.kalitePuani(3), 1.22, 1e-9); near(M.kalitePuani(4), 3.65, 1e-9); near(M.kalitePuani(3.5), (1.22 + 3.65) / 2, 1e-9, 'ara değer');
+  for (let q = 5; q <= 12; q++) ok(M.kalitePuani(q) - M.kalitePuani(q - 1) < M.kalitePuani(q - 1) - M.kalitePuani(q - 2) + 1e-9, `Q5 sonrası içbükey Q${q}`);
   eq(M.kalitePuani(NaN), null);
 });
 test('Çeşit puanı 1,5 × N/16: ürün başına +0,09375, toplanan', () => {

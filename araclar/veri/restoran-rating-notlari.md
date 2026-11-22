@@ -524,3 +524,7 @@ Adımlar: 20 Kas 12:56 2,04 → 1,82 (doluluk kesik) · 21 Kas 00:56 → 1,76 (%
 - Yaklaşma hızı: Dentium segmentlerinde k profili düşük k'yi desteklemiyor (χ² 37,8 → 31,6 → 29,4: k 0,05 → 0,27 → 0,45); yavaş yaklaşma açıklaması elendi.
 - Araç Q3 için bu dönemde 3,49 öngörüyor (4 adımda χ² 20,6); ölçülen 2,06. Fark eskisinden (3,36'ya karşı 1,11) küçük.
 Araç ve model değişmedi.
+
+Karar (kullanıcı, 22 Kasım): "başka döngüler de yaptım, sonuç aynı" — Q3 son Dentium ölçümüyle kabul edildi: q(3) = 2,06 − 0,28 − 0,5625 = 1,22 (eski eğri 2,65). Araçta kalite puanı
+artık tablo: Q0 −20,3 · Q1 −5,75 · Q2 0,21 · Q3 1,22 · Q4 3,65 · Q5 4,06 · Q6 4,22 · Q8 4,32 · Q12 4,34 (Q5–Q12 eski üstel eğriden; kesirli Q'da doğrusal ara değer).
+Eğri Q2 → Q4'te dışbükey (S'ye yakın); Q4 hâlâ LUX2'nin tek döngüsü (kullanıcı kararı).
