@@ -509,3 +509,18 @@ Yönetim: Restoran derecesi −0,06 +0,310 → bonus 0,25 (14 Kasım'da 0,15; CM
 - Bağımsız üç ölçüm aynı şeyi söylüyor: Q0–Q3 tabana yakın (q ≈ 0 … 0,4), Q4'ten itibaren yüksek (LUX2 Q4 3,8 ± 0,6; Dentium karışık menü). Eğri Q3 ile Q4 arasında basamağa yakın; üstel içbükey eğri bunu veremiyor.
 - Alternatif/ek açıklama: Süt en çok tüketilen ürün (288 / 679 adet, %42); ürün puanları tüketim payıyla ağırlıklanıyorsa tek ürünün Q3 → Q4'ü +1,14'ü verir (q4 − q3 ≈ 2,7). Düz ortalamada 6,9 ± 2,8 gerekir. Sınama: Süt Q3, diğerleri Q4 ya da hepsi Q4.
 Araç ve model değişmedi.
+
+## Dentium: hepsi Q3, 4 döngü, bonus 0,28 (22 Kasım 10:18) — Süt Q4 çıkarımı geri çekildi
+
+Kullanıcı: hepsi Q3, 2-2-2, yönetici ekibi ekrandaki; Restoran derecesi −0,06 +0,340 → bonus 0,28 (14 Kas 0,15 · 19 Kas 0,25). $300.
+Adımlar: 20 Kas 12:56 2,04 → 1,82 (doluluk kesik) · 21 Kas 00:56 → 1,76 (%0) · 21 Kas 12:56 → 2,12 (%5,81) · 22 Kas 00:56 → 2,18 (%17,98). Maliyet $46,9–47,6 bin (Q3). 19 Kas 12:56 – 20 Kas 00:56 görülmedi.
+| Dönem | Menü | Bonus | Fiyat | Ölçülen hedef | hedef − bonus − 0,5625 |
+|---|---|---|---|---|---|
+| 13–16 Kas (6 adım) | hepsi Q3 | 0,15 | $350 / $60 | 1,11 (0,82 … 1,40) | 0,40 |
+| 17–19 Kas (4 adım) | Süt Q4, kalan Q3 | 0,25 | $300 | 2,35 (2,00 … 2,71) | 1,54 |
+| 20–22 Kas (4 adım) | hepsi Q3 | 0,28 | $300 | 2,06 | 1,22 |
+- **19 Kasım'daki "Süt Q3 → Q4 hedefi +1,24 artırdı, Q3 ≈ 0,4, Q4 ≥ 3,8" çıkarımı desteklenmiyor:** Süt Q3'e dönünce hedef düşmedi (2,35 → 2,06). Yükselişi başka bir şey açıklıyor
+  (bonus +0,13, fiyat $350 → $300, yönetici ekibi, zaman); ayırt edilemiyor. Q3'ün ürün puanı 0,4 … 1,2 arasında (dönemler arası fark 0,8 açıklanamadı). Q3 ile Q4 arasındaki "basamak" kanıtı yok; Q4 hâlâ yalnız LUX2'nin tek döngüsü.
+- Yaklaşma hızı: Dentium segmentlerinde k profili düşük k'yi desteklemiyor (χ² 37,8 → 31,6 → 29,4: k 0,05 → 0,27 → 0,45); yavaş yaklaşma açıklaması elendi.
+- Araç Q3 için bu dönemde 3,49 öngörüyor (4 adımda χ² 20,6); ölçülen 2,06. Fark eskisinden (3,36'ya karşı 1,11) küçük.
+Araç ve model değişmedi.
